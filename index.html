@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ресторан «Исламбек» — Ош</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9992A;
+  --gold-light: #E8C46A;
+  --gold-pale: rgba(201,153,42,0.15);
+  --deep: #100A03;
+  --warm: #1E1008;
+  --surface: #1A0D05;
+  --cream: #F0E6CC;
+  --cream-dim: rgba(240,230,204,0.6);
+  --muted: #7A5C38;
+  --border: rgba(201,153,42,0.18);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--deep);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,153,42,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.4s cubic-bezier(.25,.46,.45,.94), height 0.4s cubic-bezier(.25,.46,.45,.94), opacity 0.3s;
+}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring {
+  width: 56px; height: 56px;
+  border-color: var(--gold);
+}
+
+/* ── INTRO LOADER ── */
+#intro {
+  position: fixed; inset: 0;
+  background: var(--deep);
+  z-index: 9000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#intro-canvas {
+  position: absolute; inset: 0;
+  opacity: 0.4;
+}
+.intro-content {
+  position: relative; z-index: 2;
+  text-align: center;
+}
+.intro-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--cream);
+  overflow: hidden;
+  line-height: 1;
+}
+.intro-logo span {
+  display: inline-block;
+  transform: translateY(100%);
+  animation: revealUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.intro-logo span:nth-child(1) { animation-delay: 0.1s; }
+.intro-logo span:nth-child(2) { animation-delay: 0.18s; color: var(--gold); font-style: italic; }
+.intro-logo span:nth-child(3) { animation-delay: 0.26s; }
+.intro-logo span:nth-child(4) { animation-delay: 0.32s; }
+.intro-logo span:nth-child(5) { animation-delay: 0.38s; }
+.intro-logo span:nth-child(6) { animation-delay: 0.44s; }
+.intro-logo span:nth-child(7) { animation-delay: 0.50s; }
+.intro-logo span:nth-child(8) { animation-delay: 0.56s; }
+
+.intro-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.5rem auto;
+  animation: expandLine 0.8s ease 0.9s forwards;
+}
+.intro-sub {
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: fadeIn 0.6s ease 1.4s forwards;
+}
+.intro-year {
+  position: absolute;
+  bottom: 3rem; left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 200;
+  color: rgba(201,153,42,0.06);
+  letter-spacing: 0.5em;
+  white-space: nowrap;
+}
+@keyframes revealUp {
+  to { transform: translateY(0); }
+}
+@keyframes expandLine {
+  to { width: 120px; }
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 1.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.5s, padding 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(16, 10, 3, 0.96);
+  backdrop-filter: blur(20px);
+  padding: 1rem 4rem;
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600;
+  color: var(--gold); letter-spacing: 0.15em;
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 2.4s forwards;
+}
+.nav-links {
+  list-style: none;
+  display: flex; gap: 3rem;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 2.5s forwards;
+}
+.nav-links a {
+  font-size: 0.72rem; letter-spacing: 0.25em;
+  text-transform: uppercase; text-decoration: none;
+  color: rgba(240,230,204,0.65);
+  font-weight: 500;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover::after { width: 100%; }
+.nav-reserve {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 600; padding: 0.65rem 1.6rem;
+  border: 1px solid var(--gold); color: var(--gold);
+  background: transparent; cursor: none;
+  text-decoration: none;
+  transition: all 0.3s;
+  opacity: 0;
+  animation: fadeIn 0.6s ease 2.5s forwards;
+}
+.nav-reserve:hover {
+  background: var(--gold); color: var(--deep);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 0 4rem 0 8rem;
+  position: relative;
+  overflow: hidden;
+}
+#hero-canvas {
+  position: absolute; inset: 0;
+}
+.hero-noise {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.5em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 500; margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  opacity: 0;
+  animation: slideRight 0.8s ease 2.2s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px; height: 1px; background: var(--gold);
+  flex-shrink: 0;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  opacity: 0;
+  animation: slideRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.3s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+.hero-desc {
+  margin-top: 2.5rem;
+  font-size: 1rem; font-weight: 300;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  max-width: 420px;
+  opacity: 0;
+  animation: slideRight 0.8s ease 2.55s forwards;
+}
+.hero-actions {
+  display: flex; gap: 1.2rem;
+  margin-top: 3.5rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: slideRight 0.8s ease 2.7s forwards;
+}
+.btn-gold {
+  padding: 1rem 2.5rem;
+  background: var(--gold); color: var(--deep);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.2em;
+  font-weight: 600; text-transform: uppercase;
+  border: none; cursor: none;
+  transition: all 0.35s;
+  text-decoration: none; display: inline-block;
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(201,153,42,0.35);
+}
+.btn-ghost {
+  padding: 1rem 2.5rem;
+  background: transparent; color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.2em;
+  font-weight: 600; text-transform: uppercase;
+  border: 1px solid rgba(240,230,204,0.25); cursor: none;
+  transition: all 0.35s;
+  text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover {
+  border-color: var(--gold); color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 3rem; left: 8rem;
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.65rem; letter-spacing: 0.35em;
+  text-transform: uppercase; color: rgba(240,230,204,0.4);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3s forwards;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px; background: rgba(240,230,204,0.3);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%; background: var(--gold);
+  animation: scanLine 2s ease-in-out infinite;
+}
+@keyframes scanLine {
+  0% { left: -100%; } 100% { left: 100%; }
+}
+
+.hero-side {
+  position: absolute; right: 4rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column;
+  gap: 2rem; z-index: 2;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 3s forwards;
+}
+.hero-side-stat {
+  text-align: center;
+}
+.hero-side-stat .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300;
+  color: var(--gold); line-height: 1;
+}
+.hero-side-stat .label {
+  font-size: 0.6rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--cream-dim);
+  margin-top: 0.3rem;
+}
+.hero-side-divider {
+  width: 1px; height: 40px;
+  background: var(--border);
+  margin: 0 auto;
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── TICKER ── */
+.ticker {
+  background: var(--gold);
+  padding: 0.85rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex;
+  animation: tickerMove 25s linear infinite;
+}
+.ticker-item {
+  font-size: 0.7rem; letter-spacing: 0.35em;
+  text-transform: uppercase; font-weight: 600;
+  color: var(--deep); padding: 0 3rem;
+}
+.ticker-sep {
+  color: rgba(16,10,3,0.35);
+  margin: 0 -1.5rem;
+}
+@keyframes tickerMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── MARQUEE ── */
+.marquee-section {
+  padding: 5rem 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: marqueeLeft 40s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  flex-shrink: 0;
+  padding: 0 4rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6vw, 5rem);
+  font-weight: 300; font-style: italic;
+  color: rgba(240,230,204,0.06);
+  letter-spacing: -0.02em;
+}
+.marquee-item.colored { color: rgba(201,153,42,0.25); }
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── ABOUT ── */
+.about {
+  padding: 9rem 4rem;
+  background: var(--warm);
+  position: relative;
+  overflow: hidden;
+}
+.about::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,153,42,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.about-wrap {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  gap: 7rem; align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-frame {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background:
+    linear-gradient(135deg, rgba(201,153,42,0.12) 0%, rgba(201,153,42,0.03) 100%);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(5rem, 12vw, 9rem);
+  position: relative;
+  overflow: hidden;
+}
+.about-frame::before {
+  content: '';
+  position: absolute; inset: 20px;
+  border: 1px solid rgba(201,153,42,0.08);
+  pointer-events: none;
+}
+.about-frame::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.about-tag {
+  position: absolute; bottom: -1rem; right: -1rem;
+  background: var(--gold); color: var(--deep);
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+}
+.about-tag .big { font-size: 2.2rem; font-weight: 600; line-height: 1; }
+.about-tag .sm { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; line-height: 1.4; font-family: 'Jost', sans-serif; }
+.about-label {
+  font-size: 0.7rem; letter-spacing: 0.35em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 500; margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.about-label::before {
+  content: '';
+  width: 30px; height: 1px; background: var(--gold);
+}
+.about-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400; line-height: 1.15;
+  color: var(--cream); margin-bottom: 1.5rem;
+}
+.about-title em { font-style: italic; color: var(--gold); }
+.about-body {
+  font-size: 0.95rem; font-weight: 300;
+  color: var(--cream-dim); line-height: 1.9;
+  margin-bottom: 1rem;
+}
+.about-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0.8rem; margin-top: 2.5rem;
+}
+.feat {
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  background: rgba(201,153,42,0.03);
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.feat:hover {
+  border-color: rgba(201,153,42,0.35);
+  background: rgba(201,153,42,0.06);
+  transform: translateY(-2px);
+}
+.feat-icon { font-size: 1.3rem; flex-shrink: 0; }
+.feat h4 { font-size: 0.8rem; font-weight: 600; color: var(--gold); margin-bottom: 0.2rem; }
+.feat p { font-size: 0.75rem; color: rgba(240,230,204,0.45); line-height: 1.4; }
+
+/* ── MENU ── */
+.menu-section {
+  padding: 9rem 4rem;
+  background: var(--deep);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-sup {
+  font-size: 0.7rem; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 500;
+  display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+.section-sup::before, .section-sup::after {
+  content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300; color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+.section-sub {
+  font-size: 0.9rem; font-weight: 300;
+  color: var(--cream-dim); max-width: 500px;
+  margin: 0 auto; line-height: 1.8;
+}
+
+.tabs {
+  display: flex; justify-content: center;
+  gap: 0; flex-wrap: wrap;
+  border: 1px solid var(--border);
+  max-width: 720px; margin: 0 auto 3.5rem;
+  overflow: hidden;
+}
+.tab {
+  flex: 1; padding: 0.9rem 1.2rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.2em;
+  text-transform: uppercase; font-weight: 600;
+  background: transparent; color: rgba(240,230,204,0.4);
+  border: none; border-right: 1px solid var(--border);
+  cursor: none; transition: all 0.3s;
+}
+.tab:last-child { border-right: none; }
+.tab:hover { color: var(--cream); background: rgba(201,153,42,0.06); }
+.tab.active { background: var(--gold); color: var(--deep); }
+
+.menu-grid {
+  display: none;
+  max-width: 1200px; margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+.menu-grid.active { display: grid; }
+
+.card {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.018);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.card:hover::before { transform: scaleX(1); }
+.card:hover {
+  border-color: rgba(201,153,42,0.3);
+  background: rgba(201,153,42,0.04);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(201,153,42,0.06);
+}
+.card-popular {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  background: var(--gold); color: var(--deep);
+  font-size: 0.58rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+}
+.card-img {
+  width: calc(100% + 4rem);
+  margin: -2rem -2rem 1.5rem -2rem;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+.card:hover .card-img { transform: scale(1.05); }
+.card-img-wrap {
+  width: calc(100% + 4rem);
+  margin: -2rem -2rem 1.5rem -2rem;
+  height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 0.5rem;
+}
+.card p {
+  font-size: 0.82rem; font-weight: 300;
+  color: rgba(240,230,204,0.48); line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(201,153,42,0.1);
+}
+.price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 600; color: var(--gold);
+}
+.price small { font-size: 0.7rem; color: var(--muted); font-family: 'Jost'; font-weight: 400; }
+.gram { font-size: 0.75rem; color: var(--muted); }
+
+/* ── GALLERY STRIP ── */
+.gallery {
+  padding: 6rem 0;
+  background: var(--warm);
+  overflow: hidden;
+}
+.gallery .container { max-width: 1200px; margin: 0 auto 3rem; padding: 0 4rem; }
+.gallery-track {
+  display: flex; gap: 1.5rem;
+  padding: 0 4rem;
+  animation: gallerySlide 35s linear infinite;
+  width: max-content;
+}
+.gallery-track:hover { animation-play-state: paused; }
+.gallery-item {
+  flex-shrink: 0;
+  width: 300px; height: 220px;
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: flex-end; justify-content: flex-end;
+  transition: transform 0.4s, border-color 0.4s;
+  cursor: none;
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item:hover {
+  transform: scale(1.04);
+  border-color: rgba(201,153,42,0.35);
+}
+.gallery-item-label {
+  position: relative; z-index: 2;
+  font-size: 0.7rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--cream);
+  font-weight: 500;
+  background: linear-gradient(transparent, rgba(16,10,3,0.85));
+  width: 100%; padding: 1.5rem 1rem 0.8rem;
+  text-align: left;
+}
+@keyframes gallerySlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── WHY US ── */
+.why-section {
+  padding: 9rem 4rem;
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+}
+.why-section::before {
+  content: '١٤٣';
+  position: absolute; right: -2rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28vw; font-weight: 300;
+  color: rgba(201,153,42,0.025);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.why-grid {
+  max-width: 1200px; margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+}
+.why-item {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+  transition: background 0.4s;
+  overflow: hidden;
+}
+.why-item:last-child,
+.why-item:nth-child(3) { border-right: none; }
+.why-item:nth-child(4),
+.why-item:nth-child(5),
+.why-item:nth-child(6) { border-top: 1px solid var(--border); }
+.why-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(201,153,42,0.05);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s ease;
+}
+.why-item:hover::before { transform: scaleY(1); }
+.why-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; font-weight: 200;
+  color: rgba(201,153,42,0.1); line-height: 1;
+  margin-bottom: 1rem; position: relative;
+}
+.why-icon { font-size: 2rem; margin-bottom: 1rem; display: block; position: relative; }
+.why-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 0.7rem; position: relative;
+}
+.why-item p {
+  font-size: 0.82rem; font-weight: 300;
+  color: rgba(240,230,204,0.45); line-height: 1.75; position: relative;
+}
+
+/* ── CONTACT ── */
+.contact-section {
+  padding: 9rem 4rem;
+  background: var(--warm);
+}
+.contact-wrap {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 5rem; align-items: start;
+}
+.contact-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300; line-height: 1.15;
+  color: var(--cream); margin-bottom: 2.5rem;
+}
+.info-block {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 1.2rem; align-items: flex-start;
+}
+.info-block:last-child { border-bottom: none; }
+.info-ico {
+  width: 44px; height: 44px;
+  border: 1px solid var(--border);
+  background: rgba(201,153,42,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+  transition: background 0.3s, border-color 0.3s;
+}
+.info-block:hover .info-ico {
+  background: rgba(201,153,42,0.12);
+  border-color: rgba(201,153,42,0.35);
+}
+.info-lbl {
+  font-size: 0.62rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  font-weight: 600; margin-bottom: 0.35rem;
+}
+.info-val { font-size: 0.95rem; font-weight: 400; color: var(--cream); line-height: 1.5; }
+.info-val a { color: var(--cream); text-decoration: none; transition: color 0.3s; }
+.info-val a:hover { color: var(--gold); }
+
+.contact-right {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  padding: 3rem;
+  position: relative;
+}
+.contact-right::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 2rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+.field:last-of-type { margin-bottom: 0; }
+label {
+  font-size: 0.62rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold); font-weight: 600;
+}
+input, select, textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,153,42,0.18);
+  border-bottom-color: rgba(201,153,42,0.35);
+  color: var(--cream);
+  padding: 0.85rem 1rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem; font-weight: 300;
+  outline: none; width: 100%;
+  transition: border-color 0.3s, background 0.3s;
+  appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  background: rgba(201,153,42,0.04);
+}
+select option { background: var(--warm); }
+textarea { resize: vertical; min-height: 90px; }
+.btn-submit {
+  width: 100%;
+  padding: 1.1rem 2rem;
+  background: var(--gold); color: var(--deep);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.25em;
+  font-weight: 700; text-transform: uppercase;
+  border: none; cursor: none;
+  transition: all 0.35s;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.btn-submit::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btn-submit:hover::after { transform: translateX(100%); }
+.btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,153,42,0.4); }
+
+/* ── FOOTER ── */
+footer {
+  background: #08040A;
+  padding: 3.5rem 4rem 2.5rem;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 2rem;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300;
+  letter-spacing: 0.3em; color: var(--gold);
+}
+.footer-info {
+  font-size: 0.75rem; color: rgba(240,230,204,0.25);
+  letter-spacing: 0.1em; text-align: center;
+  line-height: 1.8;
+}
+.footer-tag {
+  font-size: 0.65rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: rgba(240,230,204,0.2);
+  text-align: right;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-left.in { opacity: 1; transform: translateX(0); }
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 6rem 2rem 4rem; align-items: center; text-align: center; }
+  .hero-side { display: none; }
+  .hero-eyebrow { justify-content: center; }
+  .hero-desc { margin: 1.5rem auto 0; }
+  .hero-scroll { left: 50%; transform: translateX(-50%); }
+  .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .menu-section, .about, .why-section, .contact-section { padding: 5rem 1.5rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-item { border-right: none !important; }
+  .why-item:not(:first-child) { border-top: 1px solid var(--border); }
+  .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+  .tabs { flex-direction: column; max-width: 100%; }
+  .tab { border-right: none; border-bottom: 1px solid var(--border); }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-tag { text-align: center; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <canvas id="intro-canvas"></canvas>
+  <div class="intro-content">
+    <div class="intro-logo">
+      <span>И</span><span>с</span><span>л</span><span>а</span><span>м</span><span>б</span><span>е</span><span>к</span>
+    </div>
+    <div class="intro-line"></div>
+    <div class="intro-sub">Ош · Кыргызстан · Est. 2015</div>
+  </div>
+  <div class="intro-year">2015</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">ИСЛАМБЕК</a>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#why">Атмосфера</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a href="#contact" class="nav-reserve">Забронировать</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Ресторан восточной кухни · Ош</div>
+    <h1 class="hero-title">
+      Душа<br><em>Востока</em>
+    </h1>
+    <p class="hero-desc">Кыргызские, узбекские и уйгурские традиции на каждой тарелке. С 2015 года — в сердце Оша.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-gold">Смотреть меню</a>
+      <a href="#contact" class="btn-ghost">Забронировать стол</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Листать вниз</span>
+  </div>
+  <div class="hero-side">
+    <div class="hero-side-stat">
+      <div class="num">40+</div>
+      <div class="label">Блюд в меню</div>
+    </div>
+    <div class="hero-side-divider"></div>
+    <div class="hero-side-stat">
+      <div class="num">3</div>
+      <div class="label">Кухни мира</div>
+    </div>
+    <div class="hero-side-divider"></div>
+    <div class="hero-side-stat">
+      <div class="num">9</div>
+      <div class="label">Лет на рынке</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Плов ✦</span>
+    <span class="ticker-item">Манты ✦</span>
+    <span class="ticker-item">Лагман ✦</span>
+    <span class="ticker-item">Шашлык ✦</span>
+    <span class="ticker-item">Бешбармак ✦</span>
+    <span class="ticker-item">Шурпа ✦</span>
+    <span class="ticker-item">Нарын ✦</span>
+    <span class="ticker-item">Дымляма ✦</span>
+    <span class="ticker-item">Плов ✦</span>
+    <span class="ticker-item">Манты ✦</span>
+    <span class="ticker-item">Лагман ✦</span>
+    <span class="ticker-item">Шашлык ✦</span>
+    <span class="ticker-item">Бешбармак ✦</span>
+    <span class="ticker-item">Шурпа ✦</span>
+    <span class="ticker-item">Нарын ✦</span>
+    <span class="ticker-item">Дымляма ✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-wrap">
+    <div class="about-visual reveal-left">
+      <div class="about-frame" style="overflow:hidden;padding:0;"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=800&q=85" alt="Ресторан Исламбек" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
+      <div class="about-tag">
+        <span class="big">★</span>
+        <span class="sm">Лучший<br>выбор</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="about-label reveal delay-1">О нас</div>
+      <h2 class="about-title reveal delay-2">Каждое блюдо —<br><em>это история</em></h2>
+      <p class="about-body reveal delay-2">Ресторан «Исламбек» расположен в сердце Оша, на проспекте Ленина, 143. Мы готовим блюда по традиционным рецептам трёх великих кухонь Центральной Азии — кыргызской, узбекской и уйгурской.</p>
+      <p class="about-body reveal delay-3">Аромат дымящегося плова, нежность свежих мантов, глубина наваристого лагмана — всё это живые рецепты, переданные из поколения в поколение.</p>
+      <div class="about-features">
+        <div class="feat reveal delay-1">
+          <span class="feat-icon">🥩</span>
+          <div><h4>Халяль</h4><p>Только халяльное мясо</p></div>
+        </div>
+        <div class="feat reveal delay-2">
+          <span class="feat-icon">🏡</span>
+          <div><h4>Банкеты</h4><p>Свадьбы и торжества</p></div>
+        </div>
+        <div class="feat reveal delay-3">
+          <span class="feat-icon">🚚</span>
+          <div><h4>Доставка</h4><p>По городу Ош</p></div>
+        </div>
+        <div class="feat reveal delay-4">
+          <span class="feat-icon">🌿</span>
+          <div><h4>Свежесть</h4><p>Рыночные продукты</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Плов</span>
+    <span class="marquee-item colored">· Манты ·</span>
+    <span class="marquee-item">Лагман</span>
+    <span class="marquee-item colored">· Шашлык ·</span>
+    <span class="marquee-item">Бешбармак</span>
+    <span class="marquee-item colored">· Нарын ·</span>
+    <span class="marquee-item">Шурпа</span>
+    <span class="marquee-item colored">· Мастава ·</span>
+    <span class="marquee-item">Плов</span>
+    <span class="marquee-item colored">· Манты ·</span>
+    <span class="marquee-item">Лагман</span>
+    <span class="marquee-item colored">· Шашлык ·</span>
+    <span class="marquee-item">Бешбармак</span>
+    <span class="marquee-item colored">· Нарын ·</span>
+    <span class="marquee-item">Шурпа</span>
+    <span class="marquee-item colored">· Мастава ·</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <div class="section-sup">Наше меню</div>
+    <h2 class="section-title">Традиции трёх кухонь</h2>
+    <p class="section-sub">Блюда, приготовленные с любовью по рецептам из поколения в поколение</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('hot',this)">🍲 Горячее</button>
+    <button class="tab" onclick="showTab('soups',this)">🥣 Супы</button>
+    <button class="tab" onclick="showTab('grill',this)">🔥 Мангал</button>
+    <button class="tab" onclick="showTab('salads',this)">🥗 Салаты</button>
+    <button class="tab" onclick="showTab('drinks',this)">☕ Напитки</button>
+  </div>
+
+  <!-- Горячее -->
+  <div class="menu-grid active" id="tab-hot">
+    <div class="card reveal delay-1">
+      <span class="card-popular">Хит</span>
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=80" alt="Плов по-узбекски" loading="lazy"></div>
+      <h3>Плов по-узбекски</h3>
+      <p>Классический ошский плов с говядиной, рисом девзира, морковью и специями. Готовится в большом казане на открытом огне.</p>
+      <div class="card-footer">
+        <div class="price">250 <small>сом</small></div>
+        <div class="gram">350 г</div>
+      </div>
+    </div>
+    <div class="card reveal delay-2">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Манты" loading="lazy"></div>
+      <h3>Манты с мясом</h3>
+      <p>Сочные паровые манты с говядиной и луком. Подаются со сметаной или острым томатным соусом.</p>
+      <div class="card-footer">
+        <div class="price">200 <small>сом</small></div>
+        <div class="gram">6 шт.</div>
+      </div>
+    </div>
+    <div class="card reveal delay-3">
+      <span class="card-popular">Хит</span>
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=600&q=80" alt="Лагман" loading="lazy"></div>
+      <h3>Лагман уйгурский</h3>
+      <p>Тянутая лапша ручной работы с говядиной, овощами и ароматным соусом. Настоящий уйгурский рецепт.</p>
+      <div class="card-footer">
+        <div class="price">220 <small>сом</small></div>
+        <div class="gram">500 г</div>
+      </div>
+    </div>
+    <div class="card reveal delay-1">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Бешбармак" loading="lazy"></div>
+      <h3>Бешбармак</h3>
+      <p>Национальное кыргызское блюдо — отварная баранина с пастой и луковым соусом. Готовится на заказ.</p>
+      <div class="card-footer">
+        <div class="price">350 <small>сом</small></div>
+        <div class="gram">600 г</div>
+      </div>
+    </div>
+    <div class="card reveal delay-2">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80" alt="Пельмени" loading="lazy"></div>
+      <h3>Пельмени домашние</h3>
+      <p>Крупные домашние пельмени с говядиной. Подаются со сметаной и зеленью.</p>
+      <div class="card-footer">
+        <div class="price">180 <small>сом</small></div>
+        <div class="gram">300 г</div>
+      </div>
+    </div>
+    <div class="card reveal delay-3">
+      <div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=600&q=80" alt="Дымляма" loading="lazy"></div>
+      <h3>Дымляма</h3>
+      <p>Узбекское тушёное блюдо из мяса и овощей в казане. Насыщенный вкус и аромат специй.</p>
+      <div class="card-footer">
+        <div class="price">270 <small>сом</small></div>
+        <div class="gram">450 г</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Супы -->
+  <div class="menu-grid" id="tab-soups">
+    <div class="card"><span class="card-popular">Хит</span><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Шурпа" loading="lazy"></div><h3>Шурпа</h3><p>Наваристый бульон из баранины с картофелем, морковью и репой. Прогревает с первой ложки.</p><div class="card-footer"><div class="price">160 <small>сом</small></div><div class="gram">500 мл</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Лагман-суп" loading="lazy"></div><h3>Лагман-суп</h3><p>Суп с тянутой лапшой и говядиной в остром томатном бульоне. Сытный и ароматный.</p><div class="card-footer"><div class="price">170 <small>сом</small></div><div class="gram">500 мл</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80" alt="Мастава" loading="lazy"></div><h3>Мастава</h3><p>Узбекский суп с рисом, мясом и овощами. Густой, сытный, идеален в холодное время года.</p><div class="card-footer"><div class="price">150 <small>сом</small></div><div class="gram">450 мл</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1614777735417-4040a9c7bde6?w=600&q=80" alt="Нарын" loading="lazy"></div><h3>Нарын</h3><p>Кыргызский суп с тонкой лапшой и нарезанной варёной кониной. Подаётся с бульоном отдельно.</p><div class="card-footer"><div class="price">200 <small>сом</small></div><div class="gram">500 мл</div></div></div>
+  </div>
+
+  <!-- Мангал -->
+  <div class="menu-grid" id="tab-grill">
+    <div class="card"><span class="card-popular">Хит</span><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Шашлык из баранины" loading="lazy"></div><h3>Шашлык из баранины</h3><p>Маринованная баранина на углях. Подаётся с маринованным луком, лавашем и соусом.</p><div class="card-footer"><div class="price">300 <small>сом</small></div><div class="gram">250 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&q=80" alt="Шашлык из говядины" loading="lazy"></div><h3>Шашлык из говядины</h3><p>Нежная говядина на мангале, маринованная в специях. Сочная снаружи и изнутри.</p><div class="card-footer"><div class="price">270 <small>сом</small></div><div class="gram">250 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80" alt="Люля-кебаб" loading="lazy"></div><h3>Люля-кебаб</h3><p>Рубленое мясо на шампуре с зеленью. Подаётся с лавашем и свежими овощами.</p><div class="card-footer"><div class="price">250 <small>сом</small></div><div class="gram">200 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1561626423-a51b45aef0a1?w=600&q=80" alt="Шаурма" loading="lazy"></div><h3>Шаурма</h3><p>Сочная шаурма с говядиной, свежими овощами и фирменным соусом в тонком лаваше.</p><div class="card-footer"><div class="price">130 <small>сом</small></div><div class="gram">320 г</div></div></div>
+  </div>
+
+  <!-- Салаты -->
+  <div class="menu-grid" id="tab-salads">
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Ачичук" loading="lazy"></div><h3>Ачичук</h3><p>Узбекский салат из свежих помидоров и лука с зеленью. Лёгкий и освежающий.</p><div class="card-footer"><div class="price">90 <small>сом</small></div><div class="gram">200 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Салат Ташкент" loading="lazy"></div><h3>Салат «Ташкент»</h3><p>Редька, говядина, жареный лук и зелень. Пикантный и питательный.</p><div class="card-footer"><div class="price">130 <small>сом</small></div><div class="gram">250 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600&q=80" alt="Морковь по-корейски" loading="lazy"></div><h3>Морковь по-корейски</h3><p>Маринованная морковь с чесноком и специями. Пряная закуска к основным блюдам.</p><div class="card-footer"><div class="price">80 <small>сом</small></div><div class="gram">150 г</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?w=600&q=80" alt="Салат Свежесть" loading="lazy"></div><h3>Салат «Свежесть»</h3><p>Огурцы, помидоры, перец, зелень со сметанной заправкой. Всегда из свежих продуктов.</p><div class="card-footer"><div class="price">100 <small>сом</small></div><div class="gram">220 г</div></div></div>
+  </div>
+
+  <!-- Напитки -->
+  <div class="menu-grid" id="tab-drinks">
+    <div class="card"><span class="card-popular">Хит</span><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Зелёный чай" loading="lazy"></div><h3>Зелёный чай</h3><p>Традиционный зелёный чай из Центральной Азии. Подаётся в пиале. С сахаром или без.</p><div class="card-footer"><div class="price">50 <small>сом</small></div><div class="gram">Чайник</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80" alt="Чёрный чай" loading="lazy"></div><h3>Чёрный чай</h3><p>Крепкий чёрный чай с молоком или лимоном. Согревающий и ароматный.</p><div class="card-footer"><div class="price">50 <small>сом</small></div><div class="gram">Чайник</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&q=80" alt="Кумыс" loading="lazy"></div><h3>Кумыс</h3><p>Традиционный кыргызский кисломолочный напиток из кобыльего молока. Натуральный и освежающий.</p><div class="card-footer"><div class="price">100 <small>сом</small></div><div class="gram">250 мл</div></div></div>
+    <div class="card"><div class="card-img-wrap"><img class="card-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80" alt="Свежевыжатый сок" loading="lazy"></div><h3>Свежевыжатый сок</h3><p>Морковный, яблочный или гранатовый сок. Готовится сразу после заказа.</p><div class="card-footer"><div class="price">120 <small>сом</small></div><div class="gram">300 мл</div></div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="container">
+    <div class="section-sup reveal" style="justify-content:flex-start;margin-bottom:0.5rem;">Атмосфера</div>
+    <h2 class="section-title reveal" style="text-align:left;">Наша кухня<em style="font-style:italic;color:var(--gold);"> вживую</em></h2>
+  </div>
+  <div class="gallery-track">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&q=80" alt="Плов" loading="lazy"><span class="gallery-item-label">Плов</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Манты" loading="lazy"><span class="gallery-item-label">Манты</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&q=80" alt="Лагман" loading="lazy"><span class="gallery-item-label">Лагман</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Шашлык" loading="lazy"><span class="gallery-item-label">Шашлык</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Бешбармак" loading="lazy"><span class="gallery-item-label">Бешбармак</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Шурпа" loading="lazy"><span class="gallery-item-label">Шурпа</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=500&q=80" alt="Дымляма" loading="lazy"><span class="gallery-item-label">Дымляма</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Чай" loading="lazy"><span class="gallery-item-label">Чай</span></div>
+    <!-- duplicate -->
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=500&q=80" alt="Плов" loading="lazy"><span class="gallery-item-label">Плов</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&q=80" alt="Манты" loading="lazy"><span class="gallery-item-label">Манты</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&q=80" alt="Лагман" loading="lazy"><span class="gallery-item-label">Лагман</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Шашлык" loading="lazy"><span class="gallery-item-label">Шашлык</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Бешбармак" loading="lazy"><span class="gallery-item-label">Бешбармак</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500&q=80" alt="Шурпа" loading="lazy"><span class="gallery-item-label">Шурпа</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=500&q=80" alt="Дымляма" loading="lazy"><span class="gallery-item-label">Дымляма</span></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=500&q=80" alt="Чай" loading="lazy"><span class="gallery-item-label">Чай</span></div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-header reveal">
+    <div class="section-sup">Почему мы</div>
+    <h2 class="section-title">Почему выбирают «Исламбек»</h2>
+    <p class="section-sub">Создали пространство, где можно отдохнуть от суеты и насладиться настоящей восточной кухней</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal delay-1">
+      <div class="why-num">01</div>
+      <span class="why-icon">🏛️</span>
+      <h3>Восточный интерьер</h3>
+      <p>Уютная атмосфера с элементами центральноазиатской культуры — ковры, резные украшения, мягкое освещение.</p>
+    </div>
+    <div class="why-item reveal delay-2">
+      <div class="why-num">02</div>
+      <span class="why-icon">👨‍🍳</span>
+      <h3>Опытные повара</h3>
+      <p>Наши мастера готовят по рецептам, которые передаются из поколения в поколение. Каждое блюдо — произведение вкуса.</p>
+    </div>
+    <div class="why-item reveal delay-3">
+      <div class="why-num">03</div>
+      <span class="why-icon">🌿</span>
+      <h3>Свежие продукты</h3>
+      <p>Используем только свежие местные продукты с рынка. Никакой заморозки — только живой вкус.</p>
+    </div>
+    <div class="why-item reveal delay-1">
+      <div class="why-num">04</div>
+      <span class="why-icon">🎉</span>
+      <h3>Банкеты и торжества</h3>
+      <p>Организуем свадьбы, юбилеи, поминальные обеды. Индивидуальный подход к каждому мероприятию.</p>
+    </div>
+    <div class="why-item reveal delay-2">
+      <div class="why-num">05</div>
+      <span class="why-icon">🚗</span>
+      <h3>Удобная парковка</h3>
+      <p>Расположены в центре города с возможностью парковки рядом с рестораном.</p>
+    </div>
+    <div class="why-item reveal delay-3">
+      <div class="why-num">06</div>
+      <span class="why-icon">🤝</span>
+      <h3>Сердечный сервис</h3>
+      <p>Приветливый персонал встретит вас как дорогого гостя. Восточное гостеприимство — наша традиция.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="about-label reveal">Контакты</div>
+      <h2 class="reveal delay-1">Найдите нас<br>в центре Оша</h2>
+      <div class="info-block reveal delay-1">
+        <div class="info-ico">📍</div>
+        <div>
+          <div class="info-lbl">Адрес</div>
+          <div class="info-val">г. Ош, проспект Ленина, 143<br>Кыргызская Республика</div>
+        </div>
+      </div>
+      <div class="info-block reveal delay-2">
+        <div class="info-ico">📞</div>
+        <div>
+          <div class="info-lbl">Телефон</div>
+          <div class="info-val"><a href="tel:+996772457745">+996 772-45-77-45</a></div>
+        </div>
+      </div>
+      <div class="info-block reveal delay-3">
+        <div class="info-ico">🕐</div>
+        <div>
+          <div class="info-lbl">Режим работы</div>
+          <div class="info-val">Ежедневно: 08:00 — 23:00<br><span style="color:var(--muted);font-size:0.82rem;">Без выходных</span></div>
+        </div>
+      </div>
+      <div class="info-block reveal delay-4">
+        <div class="info-ico">🍽️</div>
+        <div>
+          <div class="info-lbl">Кухня</div>
+          <div class="info-val">Кыргызская · Узбекская · Уйгурская</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal delay-2">
+      <h3 class="form-title">Забронировать стол</h3>
+      <div class="form-row">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Азамат Бакытов">
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+996 700 000 000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Дата</label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>Кол-во гостей</label>
+          <select>
+            <option>1–2 гостя</option>
+            <option>3–4 гостя</option>
+            <option>5–6 гостей</option>
+            <option>7–10 гостей</option>
+            <option>Больше 10</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Пожелания</label>
+        <textarea placeholder="Повод, особые пожелания..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleReserve()">Отправить заявку →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">✦ ИСЛАМБЕК ✦</div>
+    <div class="footer-info">
+      г. Ош, пр. Ленина, 143 · Кыргызская Республика<br>
+      <a href="tel:+996772457745" style="color:inherit;text-decoration:none;">+996 772-45-77-45</a>
+    </div>
+    <div class="footer-tag">
+      © 2025 Ресторан «Исламбек»<br>Душа Востока
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { cx = e.clientX; cy = e.clientY; });
+function animCursor() {
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  rx += (cx - rx) * 0.12;
+  ry += (cy - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* ── INTRO CANVAS ── */
+(function() {
+  const canvas = document.getElementById('intro-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * 1000,
+      y: Math.random() * 800,
+      r: Math.random() * 1.5 + 0.3,
+      sx: (Math.random() - 0.5) * 0.3,
+      sy: -Math.random() * 0.5 - 0.1,
+      o: Math.random() * 0.6 + 0.2
+    });
+  }
+  function drawIntro() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x / 1000 * W, p.y / 800 * H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201,153,42,${p.o})`;
+      ctx.fill();
+      p.x += p.sx;
+      p.y += p.sy;
+      if (p.y < -10) { p.y = 810; p.x = Math.random() * 1000; }
+    });
+    requestAnimationFrame(drawIntro);
+  }
+  drawIntro();
+})();
+
+/* ── HERO CANVAS ── */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const nodes = [];
+  for (let i = 0; i < 35; i++) {
+    nodes.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.5 + 0.5
+    });
+  }
+
+  function drawHero() {
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > W) n.vx *= -1;
+      if (n.y < 0 || n.y > H) n.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(201,153,42,0.35)';
+      ctx.fill();
+    });
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 160) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.strokeStyle = `rgba(201,153,42,${0.06 * (1 - d / 160)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(drawHero);
+  }
+  drawHero();
+})();
+
+/* ── INTRO DISMISS ── */
+setTimeout(() => {
+  const intro = document.getElementById('intro');
+  intro.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+  intro.style.opacity = '0';
+  intro.style.transform = 'scale(1.03)';
+  setTimeout(() => { intro.style.display = 'none'; }, 950);
+}, 2800);
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ── TABS ── */
+function showTab(tab, btn) {
+  document.querySelectorAll('.menu-grid').forEach(g => g.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+  // re-trigger reveal
+  document.querySelectorAll('#tab-' + tab + ' .card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.4s, background 0.4s, box-shadow 0.4s';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, i * 80);
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => ro.observe(el));
+
+/* ── RESERVE ── */
+function handleReserve() {
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = 'Отправляем...';
+  btn.style.background = '#8a6b1a';
+  setTimeout(() => {
+    btn.textContent = '✓ Заявка отправлена!';
+    btn.style.background = '#2a7a2a';
+    setTimeout(() => {
+      btn.textContent = 'Отправить заявку →';
+      btn.style.background = '';
+      alert('Спасибо! Мы свяжемся с вами в ближайшее время.\n\nПозвоните нам: +996 772-45-77-45');
+    }, 1800);
+  }, 1200);
+}
+
+/* ── PARALLAX HERO ── */
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero');
+  const y = window.scrollY;
+  if (y < window.innerHeight) {
+    hero.style.transform = `translateY(${y * 0.25}px)`;
+    document.querySelector('.hero-content').style.transform = `translateY(${y * 0.08}px)`;
+  }
+});
+</script>
+</body>
+</html>
